@@ -1,52 +1,64 @@
-# Frontend - Sistema de Gestión de Reservas para Eventos
+# Reservas para eventos · frontend
 
-Este es el frontend de un sistema de gestión de reservas para eventos. Está construido con Next.js y React.
+![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
 
-## Requisitos previos
-Asegúrate de tener instalados los siguientes programas:
+**Interfaz web para crear eventos, reservar cupos y administrar a las personas registradas. Habla con el backend por SOAP.**
 
-  -Node.js (v14 o superior)
-  -npm (v6 o superior)
+[Backend SOAP](https://github.com/Jairo-Andres/Taller2_ArquisoftBack) · [Video de la demo](https://youtu.be/ykNY49uMCLs) · [Correrlo](#correrlo) · [English](#english)
 
-## Configuración inicial
+![Pantalla para crear eventos, con la lista de eventos disponibles](docs/img/eventos.webp)
 
-### 1. Clonar el repositorio
+## Pantallas
 
-```bash
-git clone https://github.com/Jairo-Andres/frontend-eventos.git
-cd frontend-eventos
+| Ruta | Qué permite |
+|---|---|
+| `/` | Bienvenida y menú |
+| `/create-event` | Crear, editar y eliminar eventos |
+| `/make-reservation` | Reservar cupos en un evento |
+| `/registrations` | Ver, editar y eliminar las reservas de cada evento |
 
+## Cómo funciona
+
+Cada acción arma un sobre XML, lo envía con Axios a `http://localhost:3001/wsdl` y lee la respuesta XML para actualizar la pantalla.
+
+```mermaid
+sequenceDiagram
+    participant P as Pantalla
+    participant S as Servicio SOAP
+    participant D as PostgreSQL
+    P->>S: makeReservation (XML)
+    S->>D: Guarda la reserva y descuenta cupos
+    S-->>P: Resultado (XML)
 ```
-### 2.  Instalar dependencias
+
+## Correrlo
+
+Necesitas Node.js 18.17 o superior y el [backend](https://github.com/Jairo-Andres/Taller2_ArquisoftBack#correrlo) en marcha.
+
 ```bash
+git clone https://github.com/Jairo-Andres/Taller2_ArquisoftFront.git
+cd Taller2_ArquisoftFront
 npm install
+npm run dev
 ```
-### 3. Configuración del archivo .env
-  1. Crea un archivo .env.local en la raíz del proyecto.
-  ```bash
-  touch .env.local
-  ```
-  2. Añade las siguientes variables de entorno:
-  ```bash
-  NEXT_PUBLIC_API_URL=http://localhost:3001/wsdl
-  ```
-### 4. Ejecutar el servidor de desarrollo
- -Inicia el servidor frontend en modo desarrollo::
-   ```bash
-  npm run dev
-  ```
-El frontend estará disponible en http://localhost:3000.
 
-## Estructura del proyecto
-- pages/: Contiene las páginas del proyecto.
-- components/: Componentes reutilizables dentro del frontend.
-- styles/: Archivos CSS y globales.
-- public/: Archivos estáticos (imágenes, iconos, etc.).
+Abre <http://localhost:3000>. El backend solo acepta peticiones desde esa dirección.
 
-## Uso
-El frontend permite a los usuarios interactuar con la API del backend (SOAP) para:
+## Autoría
 
-- Crear, editar y eliminar eventos.
-- Gestionar reservas.
-- Ver el listado de personas registradas en los eventos y editarlas.
+Taller 2 de Arquitectura de Software, Pontificia Universidad Javeriana, 2024. Lo hicimos **Isabella Blanco** y **Jairo Andrés Sierra Combariza**. El documento de investigación (`.docx`) y la presentación (`.pdf`) están en este repositorio.
 
+## Límites conocidos
+
+- La dirección del backend está escrita en cada pantalla. Para usar otra hay que cambiarla en `src/pages/`.
+- No tiene inicio de sesión ni pruebas automáticas.
+
+## English
+
+Web interface to create events, book seats and manage attendees. It sends SOAP requests to a separate [Node.js backend](https://github.com/Jairo-Andres/Taller2_ArquisoftBack).
+
+- **Stack:** Next.js 14, React 18, TypeScript, Tailwind CSS and Axios.
+- **Team:** Isabella Blanco and Jairo Andrés Sierra Combariza. University workshop, 2024.
